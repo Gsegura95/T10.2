@@ -1,0 +1,403 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Test 10 – Crisis & Mental Health Review</title>
+<style>
+    body {
+        background-color: #0b0f19;
+        color: #e6e6e6;
+        font-family: Arial, sans-serif;
+        padding: 20px;
+        line-height: 1.6;
+    }
+    h1 {
+        text-align: center;
+        color: #6ea8ff;
+    }
+    .question {
+        background-color: #101726;
+        border: 1px solid #1f2d40;
+        padding: 15px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+    }
+    button {
+        background-color: #1f2d40;
+        color: #cfe2ff;
+        border: 1px solid #6ea8ff;
+        padding: 10px 15px;
+        border-radius: 8px;
+        cursor: pointer;
+    }
+    button:hover {
+        background-color: #2b3a52;
+    }
+    #resultBox {
+        background-color: #101726;
+        padding: 20px;
+        border-radius: 10px;
+        border: 1px solid #6ea8ff;
+        margin-top: 30px;
+        display: none;
+    }
+</style>
+</head>
+<body>
+
+<h1>Test 10 – Multiple Choice Review</h1>
+
+<form id="testForm">
+
+<!-- QUESTION SET START -->
+<script>
+// All questions exactly word-for-word + choices + correct answer + explanation
+const questions = [
+
+{
+q: "A circumstance where two opposing forces create a situation of tension is?",
+choices: ["A. Crisis", "B. Intervention", "C. Exhaustion", "D. Conflict"],
+answer: 3,
+exp: "Conflict is defined as opposing forces creating tension."
+},
+
+{
+q: "A temporary problem situation in which the individuals involved do not have the immediate resources to resolve the problem resulting in intense emotional arousal?",
+choices: ["A. Mediation", "B. Crisis", "C. Intervention", "D. Exhaustion"],
+answer: 1,
+exp: "A crisis is a temporary problem that escalates due to lack of immediate resources."
+},
+
+{
+q: "Name the two types of crisis?",
+choices: ["A. Shock & panic crisis", "B. Trauma & stress crisis", "C. Overload & fear crisis", "D. Exhaustion crisis & shock crisis"],
+answer: 3,
+exp: "The file lists: exhaustion crisis and shock crisis."
+},
+
+{
+q: "The act of coming in or between, mediation; any interfering so as to hinder or modify the affairs of others is?",
+choices: ["A. Disruption", "B. Intervention", "C. Counseling", "D. Conflict"],
+answer: 1,
+exp: "Intervention is defined as coming in between or modifying affairs."
+},
+
+{
+q: "Someone confused, disordered, anxious, agitated, worried, or troubled, due to illness, trauma, stress, drugs, or alcohol is known as?",
+choices: ["A. Crisis victim", "B. Distressed civilian", "C. Mentally unstable subject", "D. Emotionally disturbed person"],
+answer: 3,
+exp: "The term used is EDP — emotionally disturbed person."
+},
+
+{
+q: "Planned police response involves initial precautions such as?",
+choices: ["A. Rush in aggressively", "B. Be mentally prepared, expect confusion and chaos, secure the scene, take position", "C. Immediately handcuff the subject", "D. Give verbal warnings only"],
+answer: 1,
+exp: "The file gives exact steps under planned police response."
+},
+
+{
+q: "What physical movements should police not do?",
+choices: ["A. Shake hands", "B. Nod head", "C. Smile", "D. Shout, roll eyes, shake head"],
+answer: 3,
+exp: "These movements escalate tension and should be avoided."
+},
+
+{
+q: "What physical movements should police do?",
+choices: ["A. Aggressive posture", "B. Avoid eye contact", "C. Cross arms", "D. Friendly eye contact, friendly facial expression, active listening"],
+answer: 3,
+exp: "These are the recommended non-threatening communication cues."
+},
+
+{
+q: "Name some non-verbal cues to aggressive behavior?",
+choices: ["A. Soft tone of voice", "B. Relaxed posture", "C. Smiling", "D. Facial expression, rapid breathing, tightening fist, looking around/target stare"],
+answer: 3,
+exp: "These are listed as aggression indicators."
+},
+
+{
+q: "What is the threat triad?",
+choices: ["A. Fear, anger, running", "B. Panic, freeze, shut down", "C. Confusion, aggression, avoidance", "D. Feeling threatened, feeling out of control, feeling out of options"],
+answer: 3,
+exp: "All three appear exactly in the file."
+},
+
+{
+q: "What does the acronym DEFUSE stand for?",
+choices: ["A. De-escalate feelings, encourage silence...", "B. Direct emotions, focus, understand... ", "C. Delay, evade, follow-up...", "D. Depersonalize feelings, encourage to vent, find out facts, understanding feelings, suggest solutions, end on a positive note"],
+answer: 3,
+exp: "The file provides this exact DEFUSE expansion."
+},
+
+{
+q: "What does the acronym RAPP stand for?",
+choices: ["A. Respond, alert, protect, persuade", "B. Reach, assist, pacify, prevent", "C. React, ask, position, pacify", "D. Recognize, awareness, position, pacify"],
+answer: 3,
+exp: "The file defines RAPP as recognize, awareness, position, pacify."
+},
+
+{
+q: "Does a loud, authoritative voice ensure compliance?",
+choices: ["A. Yes", "B. Sometimes", "C. Only with teens", "D. No"],
+answer: 3,
+exp: "The file explicitly states the answer: NO."
+},
+
+{
+q: "Mediation helps to?",
+choices: ["A. Create more conflict", "B. Provoke emotional reactions", "C. Silence participants", "D. Resolve disputes, create agreements, teach people to get along, teach people to listen, find alternatives"],
+answer: 3,
+exp: "All listed benefits appear in the file."
+},
+
+{
+q: "Name situations where mediation may be needed?",
+choices: ["A. Sports games", "B. Casual arguments", "C. Online disputes", "D. Family disputes, death of a loved one, illness, problems with children, money problems, landlord-tenant problems"],
+answer: 3,
+exp: "These exact examples are in the file."
+},
+
+{
+q: "Is erratic behavior a basis for a criminal arrest?",
+choices: ["A. Yes", "B. Sometimes", "C. Only at night", "D. No"],
+answer: 3,
+exp: "The file clearly states: NO."
+},
+
+{
+q: "Will a person with autism or intellectual disability understand Miranda warnings?",
+choices: ["A. Yes", "B. Only when calm", "C. Only if repeated loudly", "D. No"],
+answer: 3,
+exp: "The file says they will NOT understand Miranda warnings."
+},
+
+{
+q: "Name some examples of simple motor tics?",
+choices: ["A. Crying", "B. Clapping", "C. Random singing", "D. Eye blinking, shoulder shrugging, extension of extremities"],
+answer: 3,
+exp: "These appear word-for-word."
+},
+
+{
+q: "Imitating behavior or movements of others is known as?",
+choices: ["A. Mirroring", "B. Copy response", "C. Echo reflex", "D. Echo kinesis"],
+answer: 3,
+exp: "Echo kinesis = imitating movements."
+},
+
+{
+q: "Repeating words or sounds of others is known as?",
+choices: ["A. Mimicking", "B. Verbal mirroring", "C. Repetition syndrome", "D. Echolalia"],
+answer: 3,
+exp: "Echolalia is repeating words/sounds."
+},
+
+{
+q: "Alzheimer’s is a condition that has symptoms of memory impairments and the ability to learn new information and disturbances in executive functions.",
+choices: ["A. False", "B. Not sure", "C. Sometimes", "D. True"],
+answer: 3,
+exp: "This statement is true per the file."
+},
+
+{
+q: "Hallucinations are false sensory experiences that occur involuntarily without an external experience.",
+choices: ["A. True", "B. False", "C. Sometimes", "D. Only with drugs"],
+answer: 0,
+exp: "The file defines hallucinations exactly this way."
+},
+
+{
+q: "Name the physical signs of diabetic low blood sugar?",
+choices: ["A. Nosebleeds only", "B. Hair loss", "C. High fever", "D. Sweating, chills, tingling in lips or tongue, weakness, fatigue, seizures, blurred vision"],
+answer: 3,
+exp: "All symptoms listed match the file."
+},
+
+{
+q: "Seizures are known as abnormal movements or behaviors due to unusual electrical activity in the brain.",
+choices: ["A. False", "B. Only in children", "C. Only with trauma", "D. True"],
+answer: 3,
+exp: "This is explicitly stated in the file."
+},
+
+{
+q: "Name some ways to respond/communicate with a person who is deaf or hard of hearing?",
+choices: ["A. Yell loudly", "B. Avoid eye contact", "C. Talk extremely fast", "D. Get attention, look directly, use written notes, reduce noise, be patient"],
+answer: 3,
+exp: "These exact strategies appear in the file."
+},
+
+{
+q: "Fixed beliefs that are strongly held despite convincing evidence to the contrary are?",
+choices: ["A. Hallucinations", "B. Fantasies", "C. Illusions", "D. Delusions"],
+answer: 3,
+exp: "This is the clinical definition of delusions."
+},
+
+{
+q: "False sensory experiences that occur in the absence of any environmental stimuli are?",
+choices: ["A. Delusions", "B. Dreams", "C. Imagination", "D. Hallucinations"],
+answer: 3,
+exp: "Hallucinations occur with no external stimuli."
+},
+
+{
+q: "Schizophrenia is a mental illness where there is a problem of perception or loss of contact with reality.",
+choices: ["A. False", "B. Only sometimes", "C. Only in older adults", "D. True"],
+answer: 3,
+exp: "This matches the file’s definition."
+},
+
+{
+q: "Schizophrenia includes symptoms of impaired thinking. What are some specific signs?",
+choices: ["A. Increased appetite", "B. Excessive sleeping", "C. Sneezing frequently", "D. Auditory hallucinations, delusional thinking, belief thoughts are being controlled, impaired mood"],
+answer: 3,
+exp: "These symptoms appear word-for-word."
+},
+
+{
+q: "A disturbance in mood and emotion ranging from depression to mania is?",
+choices: ["A. Anxiety", "B. Schizophrenia", "C. PTSD", "D. Bipolar disorder"],
+answer: 3,
+exp: "This matches the file’s bipolar definition."
+},
+
+{
+q: "In the phase of bipolar disorder, a person exhibits flighty ideas and a decreased need for sleep. What phase is this?",
+choices: ["A. Depressive phase", "B. Neutral phase", "C. Recovery phase", "D. Manic phase"],
+answer: 3,
+exp: "Flight of ideas + little sleep = manic phase."
+},
+
+{
+q: "What age can a person voluntarily commit themselves to a psychiatric hospital?",
+choices: ["A. 10", "B. 12", "C. 16", "D. 14"],
+answer: 3,
+exp: "The file states age 14."
+},
+
+{
+q: "A police officer can take a person into custody without a warrant for an emergency psychiatric examination. This is known as?",
+choices: ["A. 301", "B. 303", "C. Emergency hold", "D. 302 - involuntary commitment"],
+answer: 3,
+exp: "The file refers specifically to 302 commitment."
+},
+
+{
+q: "A person who uses manipulation and lacks empathy or remorse can be diagnosed with?",
+choices: ["A. Avoidant disorder", "B. Bipolar disorder", "C. PTSD", "D. Personality/psychopath disorder"],
+answer: 3,
+exp: "This is the wording from the file."
+},
+
+{
+q: "A person who fails to respect the law, is deceitful, and fails to sustain consistent work can be diagnosed as?",
+choices: ["A. Dependent personality disorder", "B. OCD", "C. Borderline personality disorder", "D. Antisocial personality disorder"],
+answer: 3,
+exp: "These traits match antisocial personality disorder."
+},
+
+{
+q: "When someone believes others are out to get them or take advantage of them and they tend to hold grudges, they are exhibiting behaviors consistent with?",
+choices: ["A. Histrionic traits", "B. Depressive traits", "C. Obsessive traits", "D. Paranoid"],
+answer: 3,
+exp: "This is classic paranoid personality presentation."
+},
+
+{
+q: "A person with borderline personality disorder is likely to be impulsive and engage in conduct such as gambling and stealing.",
+choices: ["A. False", "B. Only when angry", "C. Only teens", "D. True"],
+answer: 3,
+exp: "Impulsivity is a hallmark symptom."
+},
+
+{
+q: "Paraphilic disorders are very specific, can include objects, rarely change, and require the presence of urges.",
+choices: ["A. False", "B. Sometimes", "C. Only in adults", "D. True"],
+answer: 3,
+exp: "The file states these exact characteristics."
+},
+
+{
+q: "Observing private activities of unaware victims is known as?",
+choices: ["A. Exhibitionism", "B. Fetishism", "C. Trespassing", "D. Voyeurism"],
+answer: 3,
+exp: "Voyeurism = watching unsuspecting victims."
+},
+
+{
+q: "Touching or rubbing up against a non-consenting person in a crowded area is known as?",
+choices: ["A. Assault", "B. Stalking", "C. Grooming", "D. Frotteurism"],
+answer: 3,
+exp: "The file gives this exact definition."
+},
+
+];
+</script>
+<!-- QUESTION SET END -->
+
+<div id="questionsContainer"></div>
+
+<button type="button" onclick="submitTest()">Submit Test</button>
+
+</form>
+
+<div id="resultBox"></div>
+
+<script>
+function loadQuestions() {
+    const container = document.getElementById("questionsContainer");
+
+    questions.forEach((item, index) => {
+        let block = document.createElement("div");
+        block.className = "question";
+
+        block.innerHTML = `
+            <p><strong>${index+1}. ${item.q}</strong></p>
+            ${item.choices.map((c,i)=>`
+                <label>
+                    <input type="radio" name="q${index}" value="${i}">
+                    ${c}
+                </label><br>`).join("")}
+        `;
+        container.appendChild(block);
+    });
+}
+
+loadQuestions();
+
+function submitTest() {
+    let score = 0;
+    let resultHTML = "<h2>Your Results</h2>";
+
+    questions.forEach((q, index) => {
+        const selected = document.querySelector(`input[name="q${index}"]:checked`);
+        const userAnswer = selected ? parseInt(selected.value) : null;
+
+        if (userAnswer === q.answer) {
+            score++;
+        } else {
+            resultHTML += `
+                <p><strong>Question ${index+1}:</strong> ${q.q}<br>
+                ❌ Your answer: ${selected ? q.choices[userAnswer] : "No answer"}<br>
+                ✅ Correct answer: ${q.choices[q.answer]}<br>
+                <em>${q.exp}</em></p>
+                <hr>`;
+        }
+    });
+
+    resultHTML = `<h2>Score: ${score} / ${questions.length}</h2>` + resultHTML;
+
+    document.getElementById("resultBox").innerHTML = resultHTML;
+    document.getElementById("resultBox").style.display = "block";
+    window.scrollTo(0,document.body.scrollHeight);
+}
+</script>
+
+</body>
+</html>
+
